@@ -1,6 +1,6 @@
 /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║   ECS Library — app.js                                           ║
+  ║   FRCRCE Library — app.js                                           ║
   ║   Complete Application Logic                                     ║
   ║                                                                  ║
   ║   Sections:                                                      ║
@@ -357,15 +357,27 @@ function init() {
   loadTheme();
   initParticles();
 
+  // Always ensure app shell is invisible until authenticated
+  const shell = document.getElementById('app-shell');
+  shell.classList.remove('app-visible');
+  shell.classList.remove('hidden'); // remove legacy hidden class
+
+  // Always show login screen first
+  const loginPage = document.getElementById('page-login');
+  loginPage.classList.add('page-active');
+  loginPage.classList.remove('login-hidden');
+
+  // If already logged in (session persistence), skip login UI
   const user = LS.get(KEYS.USER);
   if (user) {
     STATE.user = user;
     loadUserState();
-    showApp();
+    // Immediately reveal app (no animation needed for session restore)
+    loginPage.style.display = 'none';
+    loginPage.classList.remove('page-active');
+    shell.classList.add('app-visible');
     updateNavUser();
     renderDashboard();
-  } else {
-    document.getElementById('page-login').classList.add('page-active');
   }
 
   // Close menus when clicking outside
@@ -445,51 +457,95 @@ function showLoginError(msg) {
 
 function animateLoginSuccess() {
   const loginPage = document.getElementById('page-login');
-  loginPage.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  loginPage.style.opacity = '0';
-  loginPage.style.transform = 'scale(1.05)';
+  const shell = document.getElementById('app-shell');
 
+  // Add exit animation class to login
+  loginPage.classList.add('login-hidden');
+
+  // After animation, fully remove login and reveal app
   setTimeout(() => {
-    loginPage.classList.remove('page-active');
     loginPage.style.display = 'none';
-    showApp();
+    loginPage.classList.remove('page-active', 'login-hidden');
+
+    // Reveal the app shell
+    shell.classList.add('app-visible');
+    shell.style.opacity = '0';
+    requestAnimationFrame(() => {
+      shell.style.transition = 'opacity 0.45s ease';
+      shell.style.opacity = '1';
+      setTimeout(() => { shell.style.transition = ''; }, 500);
+    });
+
     updateNavUser();
     renderDashboard();
     showToast('success', `Welcome back! 🎓`, `Logged in as ${STATE.user}`);
-  }, 500);
+  }, 480);
 }
 
 function showApp() {
+  // Kept for compatibility — actual reveal now done in animateLoginSuccess / init
   const shell = document.getElementById('app-shell');
-  shell.classList.remove('hidden');
-  shell.style.animation = 'fadeIn 0.5s ease';
+  shell.classList.add('app-visible');
 }
 
 function handleLogout() {
   const shell = document.getElementById('app-shell');
+
+  // Fade out the app shell
   shell.style.opacity = '0';
-  shell.style.transition = 'opacity 0.4s ease';
+  shell.style.transition = 'opacity 0.35s ease';
 
   setTimeout(() => {
+    // Clear session
     LS.remove(KEYS.USER);
     STATE.user = null;
-    shell.classList.add('hidden');
+    STATE.cart = [];
+    STATE.issued = [];
+    STATE.wishlist = [];
+    STATE.history = [];
+    STATE.currentPage = 'dashboard';
+
+    // Hide app shell completely
+    shell.classList.remove('app-visible');
     shell.style.opacity = '';
     shell.style.transition = '';
 
+    // Reset all page states so dashboard is shown next login
+    ['page-dashboard','page-cart','page-profile'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        if (id === 'page-dashboard') el.classList.add('page-active');
+        else el.classList.remove('page-active');
+      }
+    });
+    document.getElementById('page-dashboard')?.classList.remove('hidden');
+    document.getElementById('page-cart')?.classList.add('hidden');
+    document.getElementById('page-profile')?.classList.add('hidden');
+
+    // Show login page with fade-in
     const loginPage = document.getElementById('page-login');
     loginPage.style.display = '';
-    loginPage.style.opacity = '';
-    loginPage.style.transform = '';
+    loginPage.style.opacity = '0';
     loginPage.classList.add('page-active');
+    loginPage.classList.remove('login-hidden');
+    requestAnimationFrame(() => {
+      loginPage.style.transition = 'opacity 0.4s ease';
+      loginPage.style.opacity = '1';
+      setTimeout(() => { loginPage.style.transition = ''; }, 450);
+    });
+
+    // Reset form
     document.getElementById('login-roll').value = '';
     document.getElementById('login-pass').value = '';
+    document.getElementById('login-pass').type = 'password';
+    document.getElementById('pass-eye').className = 'fas fa-eye';
     document.getElementById('login-error').classList.add('hidden');
     document.getElementById('btn-loader').classList.add('hidden');
     document.querySelector('.btn-text').style.opacity = '1';
     document.querySelector('.btn-icon').classList.remove('hidden');
     document.getElementById('user-menu').classList.add('hidden');
-  }, 400);
+  }, 380);
 }
 
 function togglePassword() {
@@ -1507,7 +1563,7 @@ function printReceipt() {
       .ft{margin-top:16px;padding-top:14px;border-top:2px dashed #ddd;font-size:11px;color:#888;text-align:center;}
     </style></head><body>
     <div class="rh">
-      <div style="font-size:22px;margin-bottom:8px;">📚 ECS Library</div>
+      <div style="font-size:22px;margin-bottom:8px;">📚 FRCRCE Library</div>
       <h2>Book Issue Receipt</h2>
       <p style="font-size:13px;opacity:0.8;">Generated: ${formatDate(new Date())} at ${formatTime(new Date())}</p>
     </div>
@@ -1515,8 +1571,8 @@ function printReceipt() {
       ${document.getElementById('receipt-body').innerHTML}
     </div>
     <div class="ft">
-      Institute of Technology &mdash; Department of Electronics & Computer Science<br/>
-      ECS Library Management System v2.0 &mdash; Academic Year 2024–25
+      Fr. Conceicao Rodrigues College Of Engineering &mdash; Dept. of Electronics & Computer Science<br/>
+      FRCRCE Library Management System v2.0 &mdash; Academic Year 2024–25
     </div>
     </body></html>
   `);

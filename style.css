@@ -181,10 +181,36 @@ img { max-width: 100%; }
 .page-active { display: flex !important; }
 .hidden { display: none !important; }
 
+/* ── App shell is ALWAYS hidden until JS reveals it ── */
+#app-shell {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+#app-shell.app-visible {
+  display: flex !important;
+}
+
+/* ── Login page covers full screen, sits on top ── */
+#page-login {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;
+}
+#page-login.login-hidden {
+  pointer-events: none;
+  animation: loginFadeOut 0.5s ease forwards;
+}
+@keyframes loginFadeOut {
+  to { opacity: 0; transform: scale(1.04); visibility: hidden; }
+}
+
+/* merged into fixed block above — extend with layout rules */
 #page-login {
   width: 100%;
   min-height: 100vh;
-  position: relative;
   overflow: hidden;
   align-items: center;
   justify-content: center;

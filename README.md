@@ -1,5 +1,6 @@
-# 📚 ECS Library — Book Issue & Digital Catalog System
+# 📚 FRCRCE Library — Book Issue & Digital Catalog System
 
+> **Fr. Conceicao Rodrigues College Of Engineering**  
 > **Department of Electronics & Computer Science**  
 > A premium, dark-luxury academic library management web app — pure HTML/CSS/JS.
 
@@ -130,7 +131,7 @@ Custom passwords can be set from the Profile page.
      - `style.css`
      - `app.js`
      - `README.md`
-   - Commit message: `"Add ECS Library app"`
+   - Commit message: `"Add FRCRCE Library app"`
    - Click **Commit changes**
 
 4. **Enable GitHub Pages:**
@@ -153,7 +154,7 @@ Custom passwords can be set from the Profile page.
 # 1. Initialize git and add files
 git init
 git add .
-git commit -m "Initial commit: ECS Library app"
+git commit -m "Initial commit: FRCRCE Library app"
 
 # 2. Create repo on GitHub (via web or gh CLI)
 gh repo create ecs-library --public --source=. --remote=origin
