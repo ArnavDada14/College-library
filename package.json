@@ -1,0 +1,16 @@
+{
+  "name": "frcrce-library",
+  "version": "2.0.0",
+  "description": "FRCRCE Library — Book Issue & Digital Catalog System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["library", "frcrce", "college", "ecs", "book-management"],
+  "author": "Fr. Conceicao Rodrigues College Of Engineering",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -357,30 +357,35 @@ function init() {
   loadTheme();
   initParticles();
 
-  // Always ensure app shell is invisible until authenticated
+  // Ensure app shell is fully hidden (CSS handles display:none, JS adds app-visible)
   const shell = document.getElementById('app-shell');
   shell.classList.remove('app-visible');
-  shell.classList.remove('hidden'); // remove legacy hidden class
 
-  // Always show login screen first
+  // Login page is position:fixed and always visible by default via CSS
+  // No JS needed to show it — just manage the hide animation
   const loginPage = document.getElementById('page-login');
-  loginPage.classList.add('page-active');
   loginPage.classList.remove('login-hidden');
 
-  // If already logged in (session persistence), skip login UI
+  // Show hamburger on mobile (CSS media query handles desktop hiding)
+  const hamburger = document.getElementById('hamburger');
+  if (hamburger) hamburger.classList.remove('hidden');
+
+  // Session restore: if user already logged in, bypass login screen
   const user = LS.get(KEYS.USER);
   if (user) {
     STATE.user = user;
     loadUserState();
-    // Immediately reveal app (no animation needed for session restore)
-    loginPage.style.display = 'none';
-    loginPage.classList.remove('page-active');
-    shell.classList.add('app-visible');
-    updateNavUser();
-    renderDashboard();
+    // Skip login animation for session restore — just hide login, show app
+    loginPage.classList.add('login-hidden');
+    setTimeout(() => {
+      loginPage.style.display = 'none';
+      shell.classList.add('app-visible');
+      updateNavUser();
+      renderDashboard();
+    }, 50);
   }
 
-  // Close menus when clicking outside
+  // Close dropdowns/menus when clicking outside
   document.addEventListener('click', handleOutsideClick);
 }
 

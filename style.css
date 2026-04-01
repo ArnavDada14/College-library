@@ -259,35 +259,62 @@ img { max-width: 100%; }
   gap: 32px;
   padding: 40px 20px;
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   animation: fadeInUp 0.8s ease both;
 }
 
-/* Department Banner */
+/* Department Banner — with real logo */
 .dept-banner {
   display: flex;
   align-items: center;
   gap: 20px;
   text-align: left;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  width: 100%;
+  animation: fadeInUp 0.7s ease both;
 }
 
-.dept-logo svg {
-  filter: drop-shadow(0 0 16px var(--red-glow));
+/* Real college logo */
+.dept-logo-wrap {
+  flex-shrink: 0;
+  width: 110px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 14px rgba(192,3,44,0.4));
   animation: glowPulse 3s ease-in-out infinite;
 }
 
-.dept-subtitle {
-  font-size: 10px;
-  letter-spacing: 3px;
+.college-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Enhance visibility of dark logo on dark background */
+  filter: brightness(1.15) contrast(1.1);
+}
+
+.dept-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dept-college-name {
+  font-size: 11px;
+  letter-spacing: 0.5px;
   color: var(--red-light);
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 4px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  line-height: 1.3;
 }
 
 .dept-name {
   font-family: var(--font-head);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: #fff;
   line-height: 1.25;
@@ -296,8 +323,58 @@ img { max-width: 100%; }
 
 .dept-tagline {
   font-size: 12px;
-  color: #666;
-  letter-spacing: 1px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dept-tagline i { color: var(--red-light); font-size: 11px; }
+
+/* Login divider */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: -8px 0;
+}
+.login-divider span:first-child,
+.login-divider span:last-child {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+.divider-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: none !important;
+  height: auto !important;
+  background: none !important;
+}
+
+/* Navbar logo image */
+.nav-logo-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  padding: 3px;
+  filter: brightness(1.2);
+}
+
+/* Legacy dept-subtitle selector kept for compatibility */
+.dept-subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red-light);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 4px;
 }
 
 /* Login Card (Glassmorphism) */
@@ -2090,8 +2167,10 @@ body.light-mode .profile-input { background: #f8f8f8; border-color: #ddd; }
   .featured-card { width: 170px; }
   .page-hero { padding: 36px 0; }
   .page-hero-title { font-size: 26px; }
-  .dept-banner { flex-direction: column; text-align: center; }
-  .dept-logo { margin: 0 auto; }
+  .dept-banner { flex-direction: column; text-align: center; align-items: center; }
+  .dept-logo-wrap { width: 120px; height: 90px; }
+  .dept-text { text-align: center; }
+  .dept-tagline { justify-content: center; }
 }
 
 @media (max-width: 480px) {
